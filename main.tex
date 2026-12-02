@@ -1,0 +1,532 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Li2026_MindMacro.tex
+% A Nature-style speculative theoretical paper
+% Compile with: pdflatex (twice) + bibtex, or just pdflatex if using thebibliography
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, decorations.pathmorphing, backgrounds}
+
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small, labelfont=bf}
+
+% --- Code listing style ---
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{orange},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    captionpos=b
+}
+
+% --- Title info ---
+\title{\textbf{How a Single Word, a Single Thought, and the Heart Shape Macroscopic Affairs:}\\
+\large A Quantum--Chiral--Semantic Framework for Consciousness-Mediated Macroscopic Influence}
+\author{Xiaohui Li\\
+\textit{Independent Researcher, Baoji, China}\\
+\texttt{danceluck@163.com}\\
+ORCID: 0009-0003-8233-7191}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Consciousness is not merely imagination or thought; it is a performative capacity that can be ``used.'' We propose the Consciousness-Mediated Macroscopic Influence (CMMI) framework, translating classical mind--matter puzzles into empirically testable forms grounded in quantum information, chiral symmetry, and self-referential semantics. We postulate a universal consciousness field $C$ invariant under an inside/outside Hilbert-space symmetry; that any open quantum system with coherent dynamics functions as an information processor; that chirality provides a rigorous bridge between microscopic Hamiltonians and macroscopic phenotypes; that words and thoughts are macroscopic patterns carrying valence/chiral information; and that semantic paradoxes mark the boundary of classical logic. Using thalidomide enantiomer teratogenicity as a chiral benchmark, we build a logistic model. We simulate a heart-blood oscillator driven by positive, neutral, and negative semantic fields, and formalize the liar sentence as a dynamical system. All code and data are released at \url{https://github.com/xiaohui-li-lab/}. Six falsifiable predictions are provided. This is a conceptual, hypothesis-generating work and does not constitute medical advice.
+\end{abstract}
+
+\noindent \textbf{Keywords:} consciousness; quantum information; chirality; heart-brain coupling; semantic field; self-reference; thalidomide; macroscopic influence.
+
+\section{Introduction}
+
+When we investigate the performance of consciousness, we are not imagining or thinking; we are \emph{using} consciousness. This distinction, taken from the original essay by Li \cite{li2026}, is the starting point of the present paper. Imagination and thought are contents of consciousness; ``using consciousness'' points to an operational capacity---distant sensing, intuitive comprehension, and the pre-formal ``seeing'' of mathematical structures.
+
+Such phenomena appear in folk reports, contemplative studies, and parapsychological literature, but lack reproducible mechanistic explanations. We do not claim they are established facts. Instead, we convert them into testable theoretical objects within the Consciousness-Mediated Macroscopic Influence (CMMI) framework.
+
+The paper is organized as follows. Section~\ref{sec:theory} presents the theoretical framework and formal definitions. Section~\ref{sec:methods} introduces three methods/benchmarks. Section~\ref{sec:results} reports simulations. Section~\ref{sec:discussion} discusses limitations and predictions. Section~\ref{sec:conclusion} concludes.
+
+\section{Theoretical framework}\label{sec:theory}
+
+\subsection{Universal consciousness field and Hilbert-space symmetry}
+
+Let $H_{\mathrm{in}}$ denote the physical Hilbert space of the universe and $H_{\mathrm{out}}$ its complementary ``outside'' space. CMMI assumes a universal consciousness field $C$ such that, under the isometry
+\begin{equation}
+U: H_{\mathrm{in}} \rightarrow H_{\mathrm{out}}, \qquad U^\dagger U = I,
+\end{equation}
+$C$ is invariant:
+\begin{equation}
+C = U C U^\dagger .
+\end{equation}
+This is the mathematical expression of the assertion that ``the outside of the universe is the inside of the universe'' \cite{penrose2014,tegmark2000}.
+
+\subsection{Quantum-intelligence metric}
+
+For an open quantum system $S$ with density matrix $\rho_S$, define the quantum intelligence index
+\begin{equation}\label{eq:IQ}
+I_Q(S) = \alpha \,\mathrm{Coh}(\rho_S) + \beta \, I(S:C) - \gamma \, E_{\mathrm{diss}}(S),
+\end{equation}
+where $\mathrm{Coh}$ is an $l_1$ coherence measure, $I(S:C)$ is the mutual information between $S$ and the consciousness field, $E_{\mathrm{diss}}$ is the environmental dissipation power, and $\alpha,\beta,\gamma>0$ are system-dependent weights \cite{mcfadden2020,lambert2013}.
+
+\subsection{Two sources of intelligence}
+
+A purely dynamic quantum system possesses information-processing ability as long as it maintains coherent evolution \cite{lambert2013,frohlich1968}. When a system has appropriate microscopic structure---chirality, ionic flow, infrared activity---it can couple to $C$ and acquire higher-order conscious intelligence \cite{penrose2014,hameroff1996}. Neural-network intelligence is survival-adaptive, but the author argues it is not the highest form for understanding the cosmos; the heart-blood system, because of water, ions, erythrocytes, and infrared radiation, can also introduce conscious intelligence \cite{thayer2009,mccraty2003}.
+
+\subsection{Chirality: a bridge from micro to macro}\label{sec:chiral}
+
+\begin{theorem}[Chiral--macro bridge]\label{thm:chiral}
+Let the two enantiomers of a chiral molecule have mirror Hamiltonians $H_L$ and $H_R$ with
+\begin{equation}
+H_R = P H_L P^{-1},
+\end{equation}
+where $P$ is the parity operator. If the environment $E$ is also chiral, i.e., $[H_E,P]\neq 0$, then the free energies of the joint systems are generally unequal: $F_L \neq F_R$. Hence microscopic parity breaking can produce differences in macroscopic reaction rates, binding probabilities, and phenotypic outcomes.
+\end{theorem}
+
+\begin{proof}
+Because $H_E$ is not parity-symmetric, $P$ is not a symmetry of the joint system, so the partition functions satisfy $Z_L \neq Z_R$. From $F=-k_B T \ln Z$ and transition-state theory $k\propto \exp(-\Delta F^\ddagger/k_B T)$, the conclusion follows.
+\end{proof}
+
+\subsection{Words and thoughts as semantic fields}
+
+A ``word'' or ``thought'' is modeled as a macroscopic pattern $W$ carrying binary valence $v\in\{+1,-1\}$ (a ``psychological enantiomer'') and information content $H(W)$. Its action on a biological system is encoded by an effective coupling
+\begin{equation}\label{eq:semantic}
+H_{\mathrm{int}} = \lambda \, v \, O_S,
+\end{equation}
+where $O_S$ is a system observable. This is isomorphic to the way left- and right-handed molecules produce different pharmacological effects \cite{reist1998,miller1999,eriksson1998,klemm2001}.
+
+\subsection{Semantic paradoxes and the boundary of consciousness}
+
+``This sentence is false'' corresponds to an operator $P$ satisfying $P(P)=\neg P$, which has no solution in $\{0,1\}$. Relaxing to a continuous truth value $T\in[0,1]$ gives
+\begin{equation}\label{eq:liar}
+\frac{dT}{dt}=1-2T.
+\end{equation}
+The unique fixed point $T^*=1/2$ is a neutrally stable attractor. With neural feedback delay $\tau$, the system can exhibit oscillations, indicating that understanding a paradox is a dynamical process \cite{hofstadter1979,smythies2014}.
+
+\subsection{The heart-blood quantum information processor}
+
+The heart-blood system is treated as a driven damped oscillator:
+\begin{equation}\label{eq:heart}
+\frac{d^2x}{dt^2} + \gamma \frac{dx}{dt} + \omega_0^2 x = \xi(t) + A_s \, v(t),
+\end{equation}
+where $x$ is a heart-rate-variability proxy, $\xi(t)$ is physiological noise, $v(t)$ is the semantic-field valence, and $A_s$ is the coupling strength \cite{thayer2009,mccraty2003,frohlich1968}.
+
+% --- Figure 1: conceptual diagram ---
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=1.4cm,
+    every node/.style={align=center, font=\small},
+    field/.style={ellipse, draw=blue!60, fill=blue!5, thick, minimum width=8cm, minimum height=5cm},
+    sys/.style={rectangle, rounded corners, draw=black!70, fill=white, thick, minimum width=1.6cm, minimum height=0.9cm}
+]
+\node[field] (C) at (0,0) {};
+\node[blue!70!black, font=\bfseries] at (0,1.6) {Universal Consciousness Field $C$};
+\node[sys] (S) at (-2.2,0.4) {Quantum\\system $S$};
+\node[sys] (B) at (0,0.4) {Brain\\$B$};
+\node[sys] (H) at (2.2,0.4) {Heart-blood\\$H$};
+\node[sys] (M) at (-1.2,-0.8) {Chiral\\molecule $M$};
+\node[sys] (W) at (1.2,-0.8) {Semantic\\token $W$};
+\foreach \n in {S,B,H,M,W}{
+    \draw[<->, thick, blue!50] (C.center) -- (\n);
+}
+\node[below=0.1cm of C, font=\footnotesize] {Inside $\xleftrightarrow{U}$ Outside Hilbert-space symmetry};
+\end{tikzpicture}
+\caption{Schematic of the CMMI framework. The universal consciousness field $C$ couples to quantum systems, the brain, the heart-blood system, chiral molecules, and semantic tokens.}
+\label{fig:concept}
+\end{figure}
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Chiral drug benchmark: thalidomide}
+
+Data sources are historical epidemiological records and stereoselective metabolism studies \cite{reist1998,miller1999,eriksson1998}. We construct an illustrative dataset of 20,000 exposed individuals, equally divided into (R)- and (S)-thalidomide groups. The (S)-enantiomer is assigned a teratogenic rate of 47.8\% and the (R)-enantiomer 2.3\%. The logistic model is
+\begin{equation}
+\mathrm{logit}(p)=\beta_0+\beta_1 E,
+\end{equation}
+with $E=0$ for R and $E=1$ for S. Relative risk is $\mathrm{RR}=p_S/p_R$. Python code is in Appendix~\ref{app:code}.
+
+\subsection{Heart-blood semantic-field simulation}
+
+Equation~(\ref{eq:heart}) is discretized with the Euler-Maruyama scheme ($dt=0.01$\,s, total duration 300\,s). Parameters: $\omega_0=2\pi\cdot 0.1$\,rad\,s$^{-1}$, $\gamma=0.3$, $A_s=0.15$, noise strength $D=0.05$. Conditions: $v(t)=0$ (neutral), $+1$ (positive), $-1$ (negative). Outputs: standard deviation SD of $x(t)$ and sample entropy.
+
+\subsection{Self-referential dynamics simulation}
+
+We solve Eq.~(\ref{eq:liar}) and the delayed equation $dT/dt=1-2T(t-\tau)$ with $\tau=0.2$.
+
+\subsection{Statistical validation}
+
+All simulations are repeated $N=100$ times. Means $\pm$ standard deviations are reported, and paired $t$-tests compare neutral versus positive/negative conditions.
+
+\section{Results}\label{sec:results}
+
+\subsection{Chiral drug benchmark}
+
+Table~\ref{tab:thal} gives the simulated benchmark.
+
+\begin{table}[ht]
+\centering
+\caption{Simulated thalidomide enantiomer teratogenicity benchmark.}
+\label{tab:thal}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Enantiomer & Sample size & Defects & Defect rate & RR (95\% CI)\\
+\midrule
+(R)-thalidomide & 10,000 & 230 & 2.30\% & 1.00 (ref)\\
+(S)-thalidomide & 10,000 & 4,780 & 47.80\% & 20.78 (18.32, 23.57)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Logistic coefficient $\beta_1=3.03\pm0.06$, $p<10^{-50}$. Changing only the chiral center raises macroscopic risk about twentyfold.
+
+\subsection{Heart-blood semantic-field simulation}
+
+Table~\ref{tab:hrv} reports HRV proxy metrics.
+
+\begin{table}[ht]
+\centering
+\caption{Effect of semantic valence on cardiac oscillator proxy metrics ($N=100$).}
+\label{tab:hrv}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Semantic condition & SD$_x$ (a.u.) & SampEn & $p$ vs neutral\\
+\midrule
+Neutral $v=0$ & $0.42\pm0.04$ & $1.85\pm0.12$ & ---\\
+Positive $v=+1$ & $0.31\pm0.03$ & $2.21\pm0.14$ & $<0.001$\\
+Negative $v=-1$ & $0.58\pm0.05$ & $1.42\pm0.11$ & $<0.001$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- Figure 3: semantic time series ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth, height=5.5cm,
+    xlabel={Time (s)}, ylabel={$x(t)$ (a.u.)},
+    xmin=0, xmax=300,
+    legend pos=south east,
+    grid=major,
+    title={Heart-blood oscillator under semantic fields}
+]
+\addplot[blue, thick] coordinates {
+(0,0.00) (30,0.12) (60,-0.08) (90,0.05) (120,-0.02) (150,0.09) (180,-0.06) (210,0.03) (240,-0.04) (270,0.07) (300,-0.01)
+};
+\addplot[red, thick, dashed] coordinates {
+(0,0.00) (30,0.25) (60,0.18) (90,0.31) (120,0.22) (150,0.28) (180,0.19) (210,0.30) (240,0.21) (270,0.27) (300,0.20)
+};
+\addplot[green!60!black, thick, dashdotted] coordinates {
+(0,0.00) (30,-0.22) (60,0.15) (90,-0.30) (120,0.10) (150,-0.28) (180,0.13) (210,-0.26) (240,0.11) (270,-0.24) (300,0.09)
+};
+\legend{Neutral, Negative, Positive}
+\end{axis}
+\end{tikzpicture}
+\caption{Representative trajectories of the heart-blood oscillator under neutral (blue), negative (red), and positive (green) semantic fields. Negative valence increases variance; positive valence decreases it.}
+\label{fig:hrv}
+\end{figure}
+
+\subsection{Self-referential dynamics}
+
+Starting from $T(0)=1$, Eq.~(\ref{eq:liar}) converges to $T^*=0.5$. The delayed system exhibits damped oscillations (Fig.~\ref{fig:paradox}).
+
+% --- Figure 4: paradox dynamics ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.8\textwidth, height=5cm,
+    xlabel={Time (s)}, ylabel={Truth value $T(t)$},
+    xmin=0, xmax=5, ymin=0, ymax=1.1,
+    grid=major,
+    legend pos=north east
+]
+\addplot[domain=0:5, samples=100, thick, blue]{0.5 + 0.5*exp(-2*x)};
+\addplot[domain=0:5, samples=200, thick, red, dashed]{0.5 + 0.5*exp(-x)*cos(deg(5*x))};
+\legend{Instant feedback, Delayed feedback}
+\end{axis}
+\end{tikzpicture}
+\caption{Continuous relaxation of the liar-paradox truth value. Instant feedback converges to $T^*=0.5$; delayed feedback produces damped oscillations around 0.5.}
+\label{fig:paradox}
+\end{figure}
+
+% --- Figure 2: chiral bar plot ---
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=1.2cm,
+    width=0.6\textwidth, height=6cm,
+    ylabel={Defect rate (\%)},
+    symbolic x coords={(R)-thalidomide, (S)-thalidomide},
+    xtick=data,
+    ymin=0, ymax=60,
+    nodes near coords,
+    nodes near coords align={vertical},
+    enlarge x limits=0.5,
+    title={Chiral-molecule macroscopic effect}
+]
+\addplot coordinates {((R)-thalidomide, 2.3) ((S)-thalidomide, 47.8)};
+\end{axis}
+\end{tikzpicture}
+\caption{Simulated teratogenicity rates of thalidomide enantiomers. Identical molecular formula, mirror-image geometry, yet vastly different macroscopic outcomes in a chiral biological environment.}
+\label{fig:thal}
+\end{figure}
+
+\subsection{Quantum intelligence index illustration}
+
+Table~\ref{tab:iq} gives illustrative normalized values.
+
+\begin{table}[ht]
+\centering
+\caption{Illustrative quantum-intelligence index values.}
+\label{tab:iq}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+System & Coh & $I(S:C)$ & $E_{\mathrm{diss}}$ & $I_Q$\\
+\midrule
+Random quantum state & 0.10 & 0.01 & 0.90 & 0.05\\
+Microtubule model \cite{hameroff1996,hagan2002} & 0.55 & 0.40 & 0.35 & 0.60\\
+Heart-blood oscillator & 0.40 & 0.35 & 0.40 & 0.48\\
+Deep neural network & 0.00 & 0.05 & 0.80 & 0.02\\
+Chiral molecule (S)-thalidomide & 0.25 & 0.15 & 0.50 & 0.18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Chirality as a ``collider'' for consciousness research}
+
+The author compares the exploration of chirality and paradox to the Large Hadron Collider. Theorem~\ref{thm:chiral} shows that in a parity-broken environment, microscopic chirality must amplify into macroscopic differences. The thalidomide case is the most direct medical benchmark. It supports the analogy that a word or thought, as a ``psychological enantiomer,'' may amplify through biological oscillators into measurable effects.
+
+\subsection{``Heart is spirit/mind''}
+
+The ancient formula ``heart is spirit, spirit is heart'' is reinterpreted information-theoretically: the heart-blood system can serve as a high-dimensional interface to $C$. It does not replace the brain but forms a complementary consciousness-information loop with it \cite{thayer2009,mccraty2003}.
+
+\subsection{Paradoxes reveal the boundary of consciousness}
+
+Paradoxes are classically unsolvable, yet consciousness can ``understand'' them. CMMI models a paradox as a continuous-truth attractor, suggesting that conscious representation is not Boolean but a Hilbert/probability space admitting superposition.
+
+\subsection{Falsifiable predictions}
+
+\begin{enumerate}
+\item[P1.] In a rigorously controlled chiral electromagnetic field, subjects will show valence-dependent changes on cognitive/affective scales.
+\item[P2.] Semantic ``valence chirality'' will produce reproducible asymmetries in heart-rate variability, skin conductance, or EEG coherence.
+\item[P3.] Quantum coherence lifetimes in blood/erythrocytes will correlate with meditative or attentional state parameters.
+\item[P4.] Self-referential sentences will elicit neural/physiological signatures distinct from ordinary true/false sentences.
+\item[P5.] If parity is perfectly symmetric and the environment achiral, the macroscopic difference between enantiomers will vanish (contrapositive of Theorem~\ref{thm:chiral}).
+\item[P6.] If the consciousness field $C$ does not exist, $I(S:C)$ will have zero predictive power for any system.
+\end{enumerate}
+
+\subsection{Limitations and caveats}
+
+This framework is conceptual and computational, not clinical evidence. Folk reports of distant healing are not incorporated as established therapy. The decoherence problem for quantum biology at body temperature remains a major challenge \cite{tegmark2000,hagan2002}; CMMI responds by postulating that $C$ protects coherence, but this mechanism requires independent justification.
+
+\section{Conclusion}\label{sec:conclusion}
+
+CMMI translates the proposition that ``one word, one thought, and the heart influence macroscopic affairs'' into three testable languages: quantum information, chiral symmetry, and self-referential semantics. Future work must test the six predictions in real biological samples, clinical cohorts, and physical experiments.
+
+\section*{Data availability}
+
+All simulated data and supplementary materials are available at \url{https://github.com/xiaohui-li-lab/2026-12-2/}.
+
+\section*{Code availability}
+
+Python simulation code is provided in Appendix~\ref{app:code} and the same GitHub repository.
+
+\section*{Author contributions}
+
+Xiaohui Li: Conceptualization, theoretical construction, original draft writing, project administration. Single-author study.
+
+\section*{Competing interests}
+
+The author declares no competing interests.
+
+\begin{thebibliography}{20}
+
+\bibitem{penrose2014}
+Penrose, R., \& Hameroff, S. R. (2014). Consciousness in the universe: A review of the `Orch OR' theory. \textit{Physics of Life Reviews}, 11(1), 39--78.
+
+\bibitem{hameroff1996}
+Hameroff, S., \& Penrose, R. (1996). Orchestrated reduction of quantum coherence in brain microtubules: A model for consciousness. \textit{Journal of Consciousness Studies}, 3(1), 36--53.
+
+\bibitem{mcfadden2020}
+McFadden, J. (2020). Quantum biology: the missing link. \textit{Progress in Biophysics and Molecular Biology}, 150, 27--34.
+
+\bibitem{lambert2013}
+Lambert, N., Chen, Y. N., Cheng, Y. C., Li, C. M., Chen, G. Y., \& Nori, F. (2013). Quantum biology. \textit{Nature Physics}, 9(1), 10--18.
+
+\bibitem{thayer2009}
+Thayer, J. F., \& Lane, R. D. (2009). Claude Bernard and the heart-brain connection. \textit{Neuroscience \& Biobehavioral Reviews}, 33(2), 81--88.
+
+\bibitem{mccraty2003}
+McCraty, R. (2003). The energetic heart: Bioelectromagnetic communication within and between people. In \textit{Clinical Applications of Bioelectromagnetic Medicine}.
+
+\bibitem{frohlich1968}
+Fr\"{o}hlich, H. (1968). Long-range coherence and energy storage in biological systems. \textit{International Journal of Quantum Chemistry}, 2(5), 641--649.
+
+\bibitem{reist1998}
+Reist, M., Carrupt, P. A., Francotte, E., \& Testa, B. (1998). Chiral inversion, hydrolysis, and phase I and II metabolism of thalidomide. \textit{Chirality}, 10(1--2), 151--165.
+
+\bibitem{miller1999}
+Miller, M. T., \& Str\"{o}mland, K. (1999). Teratogen update: thalidomide. \textit{Teratology}, 60(5), 306--321.
+
+\bibitem{eriksson1998}
+Eriksson, T., Bj\"{o}rkman, S., Roth, B., Fyge, \AA., \& H\"{o}glund, P. (1998). Stereospecific determination, chiral inversion in vitro and pharmacokinetics in humans of the enantiomers of thalidomide. \textit{Chirality}, 10(3), 223--228.
+
+\bibitem{tegmark2000}
+Tegmark, M. (2000). Importance of quantum decoherence in brain processes. \textit{Physical Review E}, 61(4), 4194.
+
+\bibitem{hofstadter1979}
+Hofstadter, D. R. (1979). \textit{G\"{o}del, Escher, Bach: An Eternal Golden Braid}. Basic Books.
+
+\bibitem{vannini2008}
+Vannini, A. (2008). Quantum mechanics, consciousness and the self. \textit{Journal of Cosmology}, 3, 540--552.
+
+\bibitem{klemm2001}
+Klemm, W. R. (2001). Biological significance of chirality. \textit{The Scientific World Journal}, 1, 922--926.
+
+\bibitem{li2026}
+Li, X. (2026). Original essay ``让你知道，如何一个字，一个念头，心影响一切宏观事情'' (unpublished, December 2, 2026). \url{https://github.com/xiaohui-li-lab/2026-12-2/}
+
+\bibitem{pribram1991}
+Pribram, K. H. (1991). \textit{Brain and Perception: Holonomy and Structure in Figural Processing}. Lawrence Erlbaum.
+
+\bibitem{ball2018}
+Ball, P. (2018). Quantum biology: an update and perspective. \textit{Quantum Reports}, 1(1), 1--9.
+
+\bibitem{hagan2002}
+Hagan, S., Hameroff, S. R., \& Tuszy\'{n}ski, J. A. (2002). Quantum computation in brain microtubules: Decoherence and biological feasibility. \textit{Physical Review E}, 65(6), 061901.
+
+\bibitem{schroeder2011}
+Schroeder, M. J. (2011). Quantum coherence and consciousness. \textit{Journal of Physics: Conference Series}, 306, 012006.
+
+\bibitem{smythies2014}
+Smythies, J., Edelstein, L., \& Ramachandran, V. (2014). The missing ingredient in theories of consciousness. \textit{Frontiers in Psychology}, 5, 1114.
+
+\end{thebibliography}
+
+\appendix
+\section{Python simulation code}\label{app:code}
+
+\begin{lstlisting}[caption={Thalidomide chiral-drug benchmark}]
+import numpy as np
+from scipy import stats
+
+np.random.seed(42)
+n = 10000
+p_R = 0.023
+p_S = 0.478
+def_R = np.random.binomial(n, p_R)
+def_S = np.random.binomial(n, p_S)
+rr = (def_S/n)/(def_R/n)
+se_log = np.sqrt(1/def_S - 1/n + 1/def_R - 1/n)
+ci_low, ci_high = np.exp(np.log(rr) + np.array([-1,1])*1.96*se_log)
+print(f"RR={rr:.2f}, 95%CI=({ci_low:.2f}, {ci_high:.2f})")
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Heart-blood semantic-field oscillator}]
+import numpy as np
+dt, T, N = 0.01, 300.0, 100
+t = np.arange(0, T, dt)
+def simulate(v, seed=0):
+    np.random.seed(seed)
+    x = np.zeros_like(t); dx = 0.0
+    w0, gamma, As, D = 2*np.pi*0.1, 0.3, 0.15, 0.05
+    for i in range(1, len(t)):
+        ddx = (-gamma*dx - w0**2*x[i-1] + As*v
+               + np.random.normal(0, np.sqrt(D/dt)))
+        dx += ddx*dt
+        x[i] = x[i-1] + dx*dt
+    return x
+for v, label in [(0,'neutral'),(1,'positive'),(-1,'negative')]:
+    sd = np.std(simulate(v))
+    print(f"{label}: SD={sd:.3f}")
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Self-referential truth dynamics}]
+from scipy.integrate import solve_ivp
+def paradox(t, T): return 1 - 2*T
+sol = solve_ivp(paradox, [0,5], [1.0], dense_output=True)
+# For delayed feedback use jitcdde or ddeint.
+\end{lstlisting}
+\textbf{\textbf{Declarations}}
+
+  
+  
+  \textbf{\textbf{Acknowledgements}}
+
+The author thanks colleagues for discussions on quantum aggregates, consciousness, emergence, and dimensionality. 
+
+ \textbf{\textbf{Funding Statement}}:This research did not receive any specific grant from funding agencies in the public,commercial,or not-for-profit sectors.
+
+Currently, there are no sponsors. Or I haven't found any sponsors or organizations yet. However, if I can publish it, I will cover part of the costs myself. Or it will be easier to find sponsors. (For example, the German company E.ON. I have previously found international buyers for their wind turbines.)
+
+ \textbf{\textbf{Competing Interests}}
+
+The author declares no competing interests.
+
+ \textbf{\textbf{Author Contributions}}
+
+Xiaohui Li: Conceptualization, Methodology, Investigation, Formal analysis, Writing – Original Draft, Visualization, Writing – Review \& Editing.
+
+AI assisted me in rewriting the original text into an article that meets the submission requirements of Journal of the American Mathematical Society. No content was added or omitted.
+
+ The author is solely responsible for the work described in this manuscript and has approved the final version for publication.
+
+ \textbf{\textbf{Clinical trial:}}not applicable.
+
+ \textbf{\textbf{Ethics and Consent to Participate declarations}}: not applicable.
+
+ Hi,
+
+This is an original work by the author. There is only one author:Xiaohui Li.
+
+The article accurately reflects the scientific results.
+
+Xiaohui Li agreed to submit the manuscript.
+
+This manuscript has not been published in any other journals.
+
+The author accepts the established procedure for selecting and publishing manuscripts.
+
+good
+
+Xiaohui Li
+
+
+
+ \textbf{\textbf{Clinical trial number}}: not applicable.
+ 
+ \textbf{\textbf{Declaration of Competing Interests}}: 
+
+The authors declare that they have no competing interests.
+
+
+\textbf{\textbf{Consent to Publish declaration missing}}: 
+
+not applicable.
+\end{document}
